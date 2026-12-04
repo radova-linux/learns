@@ -16,7 +16,7 @@
     if (loaded) return;
     loaded = true;
     events.forEach(function (e) { removeEventListener(e, load); });
-    // ponytail: fonts.css already loaded non-blocking in <head>
+    add("link", { rel: "stylesheet", href: new URL("../css/fonts.css", base).href });
     add("script", { src: new URL("learns.bundle.js?v=3", base).href });
   }
 
@@ -30,9 +30,7 @@
     }
   }, true);
 
-  if (document.readyState === "complete" || document.readyState === "interactive") {
-    setTimeout(load, 1);
-  } else {
-    document.addEventListener("DOMContentLoaded", function () { setTimeout(load, 1); }, { once: true });
-  }
+  try {
+    if (localStorage.getItem("radova-theme") === "dark") load();
+  } catch (_) {}
 })();
